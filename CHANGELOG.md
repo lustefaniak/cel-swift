@@ -7,6 +7,12 @@ conformance numbers (`python3 tools/dashboard/dashboard.py --run`).
 
 ## [Unreleased]
 
+### Changed
+
+- swift-protobuf is required `from: "1.37.0"` instead of `.upToNextMinor(from: "1.37.0")`, so that packages
+  that need a later swift-protobuf, such as 1.42, can depend on cel-swift. Swift 6.0 still resolves 1.37.x,
+  since later releases need Swift 6.1.
+
 ## [0.1.1] - 2026-10-04
 
 Faster in every phase, with the same public API and the same conformance as 0.1.0: cel-go v0.32.0,
