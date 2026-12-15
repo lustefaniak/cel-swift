@@ -15,8 +15,9 @@ let package = Package(
     .executable(name: "cel-swift", targets: ["cel-swift"]),
   ],
   dependencies: [
-    // 1.38 requires Swift 6.1; stay on 1.37.x while the floor is 6.0.
-    .package(url: "https://github.com/apple/swift-protobuf.git", .upToNextMinor(from: "1.37.0")),
+    // swift-protobuf 1.38 and later need Swift 6.1. SwiftPM skips releases whose manifests need a newer
+    // tools version than the running one, so Swift 6.0 resolves 1.37.x and newer toolchains the latest.
+    .package(url: "https://github.com/apple/swift-protobuf.git", from: "1.37.0"),
     .package(url: "https://github.com/jpsim/Yams.git", from: "6.2.2"),
   ],
   targets: [
