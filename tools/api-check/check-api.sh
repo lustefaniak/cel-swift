@@ -1,6 +1,6 @@
 #!/bin/bash
 # Diagnoses API-breaking changes of the library products against a baseline, by default the
-# latest release tag (CLAUDE.md "Source compatibility"). Prints a notice and exits 0 when the
+# latest release tag (AGENTS.md "Source compatibility"). Prints a notice and exits 0 when the
 # repository has no tag yet.
 #
 #   tools/build-guard/swiftlock tools/api-check/check-api.sh          # against the latest tag

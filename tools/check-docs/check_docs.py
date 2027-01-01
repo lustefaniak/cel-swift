@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lists public declarations without a doc comment, from the package's symbol graphs.
 
-CLAUDE.md asks for a DocC doc comment on every `public` declaration. Generate the symbol graphs
+AGENTS.md asks for a DocC doc comment on every `public` declaration. Generate the symbol graphs
 first (the command builds the package; locally run it through tools/build-guard/swiftlock):
 
     swift package --jobs 4 dump-symbol-graph --skip-synthesized-members --skip-inherited-docs

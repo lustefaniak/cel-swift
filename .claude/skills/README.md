@@ -1,7 +1,7 @@
 # Vendored skills
 
 Third-party agent skills, copied verbatim (MIT, licence file in each directory). Re-sync by copying the
-skill directory from upstream again; do not edit them in place, put repo-specific overrides in `CLAUDE.md`.
+skill directory from upstream again; do not edit them in place, put repo-specific overrides in `AGENTS.md`.
 
 | Skill | Upstream | Commit |
 |---|---|---|

@@ -103,7 +103,7 @@ tools/
 third_party/
   cel-spec/              git submodule pinned to a release tag
 docs/                    DocC catalog
-CLAUDE.md                porting rules for agents (see Working method)
+AGENTS.md                porting rules for agents (see Working method)
 NOTICE                   cel-go and cel-spec attribution
 ```
 
@@ -318,7 +318,7 @@ as long again, with protobuf (M11) the largest single item.
 
 ## Working method
 
-The repo's `CLAUDE.md` sets the porting rules, so any agent session follows the same loop:
+The repo's `AGENTS.md` sets the porting rules, so any agent session follows the same loop:
 
 - **Port, don't invent.** Each Swift file names its cel-go source file(s) in a header comment; behaviour
   follows cel-go unless the spec says otherwise, and any deliberate divergence is listed in

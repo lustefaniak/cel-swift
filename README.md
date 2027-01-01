@@ -174,7 +174,7 @@ Before a release (see [CHANGELOG.md](CHANGELOG.md)), these checks run in CI as w
 - `tools/api-check/check-api.sh`: API-breaking changes against the last release tag.
 - `python3 tools/dashboard/dashboard.py --run`: the conformance table against cel-go, cel-rust and cel-cpp.
 
-Contributors (human or agent) read [CLAUDE.md](CLAUDE.md) first; every `swift build` / `swift test`
+Contributors (human or agent) read [AGENTS.md](AGENTS.md) first; every `swift build` / `swift test`
 goes through `tools/build-guard/swiftlock`.
 
 ## License

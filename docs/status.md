@@ -48,7 +48,7 @@ strong sections). Enum values are `EnumValue` objects with an opaque enum type (
 
 ## Next, in order
 
-Each item is sized for one fresh session. Read `CLAUDE.md` first; every build goes through `tools/build-guard/swiftlock`.
+Each item is sized for one fresh session. Read `AGENTS.md` first; every build goes through `tools/build-guard/swiftlock`.
 
 1. **After 0.1.1** — 0.1.0 released 2026-10-01, 0.1.1 (performance) 2026-10-04 (`CHANGELOG.md`). Point PRBar
    at `from: "0.1.1"`; `tools/api-check/check-api.sh` compares against the latest tag. Custom macros,

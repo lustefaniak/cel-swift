@@ -21,7 +21,7 @@ public enum Value: Sendable {
 }
 ```
 
-- The case list is closed by the spec (CLAUDE.md "public enums clients switch over"). Anything new, such as
+- The case list is closed by the spec (AGENTS.md "public enums clients switch over"). Anything new, such as
   an extension's abstract type (`net.IP`), is an `ObjectValue` with an `.opaque(name:parameters:)` type.
 - `==` on `Value` is **structural** (`1 != 1u`, NaN != NaN, strings by Unicode scalars). CEL equality is
   `celEquals(_:)` (package), the port of `types.Equal`: heterogeneous numeric equality, `null` only equals

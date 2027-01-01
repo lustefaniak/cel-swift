@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks the license headers and provenance notes of every Swift file under Sources.
 
-Rules (CLAUDE.md "Porting rules", docs/plan.md "Licensing"):
+Rules (AGENTS.md "Porting rules", docs/plan.md "Licensing"):
 
 - A file ported from cel-go starts with cel-go's Apache-2.0 header (`Copyright <year> Google LLC`),
   names the cel-go source file(s) it ports (`cel-go parser/parser.go`), every named cel-go file

@@ -84,7 +84,7 @@ jobs:
 
   api-breakage:
     runs-on: macos-15
-    # Report only before 1.0: a minor release may still break the API (CLAUDE.md).
+    # Report only before 1.0: a minor release may still break the API (AGENTS.md).
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
