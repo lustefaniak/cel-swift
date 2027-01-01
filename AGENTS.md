@@ -1,7 +1,7 @@
 # cel-swift
 
-Pure-Swift port of cel-go. The plan, architecture, milestones and conformance targets are in
-`docs/plan.md`; read it before starting a milestone.
+Pure-Swift port of cel-go. Read `docs/status.md` first (current state and next steps).
+`docs/plan.md` has the original plan, milestones and exit criteria, `docs/architecture.md` the design.
 
 ## Porting rules
 
@@ -85,18 +85,21 @@ This is a library other packages depend on, so the public surface is the product
 
 - `third_party/cel-spec` is a submodule pinned to a release tag (currently v0.25.3). Bump deliberately, with
   the conformance dashboard diff in the commit.
-- Conformance: `swift test --filter CELConformanceTests` runs the cel-spec suite in checked and parse-only
+- Conformance: `tools/build-guard/swiftlock swift test --filter CELConformanceTests` runs the cel-spec suite in checked and parse-only
   mode against `Tests/CELConformanceTests/passing.txt` (regressions fail; `CEL_CONFORMANCE_UPDATE=1` rewrites
   it) and `skip.txt`; `tools/dashboard/dashboard.py` prints the per-file table against cel-go, cel-rust and
   cel-cpp. The runner is `Tests/CELConformanceTests/CELConformanceRunner.swift`.
+- Differential: `tools/build-guard/swiftlock swift test --filter CELDifferentialTests` needs Go and
+  `git submodule update --init` (`third_party/cel-go`). Without Go it skips, so check that it really ran.
 - `tools/oracle` answers parse / check / eval requests with cel-go over JSONL (protocol in its README);
   `tools/gen-protos.sh` regenerates `Sources/CELSpecProtos`.
 - `tools/api-check/check-api.sh` (CI job `api-breakage`) compares the public API with the latest tag;
   before 1.0 it reports and does not fail, so read its output on any PR that touches `public` declarations.
+  Locally run it through `swiftlock`. It does not cover `CELSwift`: review the public changes of that product by hand.
 
 ## Changes go through pull requests
 
-The repo is public and released (`0.1.0`), so every change, docs included, lands through a PR; nothing is
+The repo is public and released, so every change, docs included, lands through a PR; nothing is
 pushed to `main` directly.
 
 - Branch from `origin/main` (`git checkout -b <branch> origin/main`; in a worktree `main` is checked out
@@ -119,7 +122,7 @@ pushed to `main` directly.
 - Tags are plain SemVer without a `v` (`0.1.0`), as Swift packages usually tag; SwiftPM resolves
   `from: "0.1.0"` against them. Before 1.0 a minor release may break the API, a patch release may not.
 - A release is its own PR: move the `[Unreleased]` entries under `## [x.y.z] - YYYY-MM-DD`, refresh the
-  conformance and performance numbers (`tools/dashboard/dashboard.py --run`, `tools/bench/bench.py`) in
+  conformance and performance numbers (`tools/build-guard/swiftlock tools/dashboard/dashboard.py --run`, `tools/bench/bench.py`) in
   `CHANGELOG.md` and the README table, update the compare links at the bottom of the changelog.
 - After it merges and CI is green on `main`: `git tag -a x.y.z -m "cel-swift x.y.z" <merge commit>`,
   `git push origin refs/tags/x.y.z`, then `gh release create x.y.z --verify-tag --notes-file <notes>`. The
